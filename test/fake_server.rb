@@ -129,10 +129,9 @@ class MQTT::SN::FakeServer
       logger.warn "Unhandled packet type: #{packet.class}"
       nil
     end
-
-    rescue MQTT::SN::ProtocolException => e
-      logger.warn "Protocol error: #{e}"
-      nil
+  rescue MQTT::SN::ProtocolException => e
+    logger.warn "Protocol error: #{e}"
+    nil
   end
 
   def handle_connect(packet)
