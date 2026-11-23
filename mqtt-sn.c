@@ -443,7 +443,7 @@ void mqtt_sn_send_publish(int sock, uint16_t topic_id, uint8_t topic_type, const
     } else {
         packet.message_id = 0x0000;
     }
-    memcpy(packet.data, data, sizeof(packet.data));
+    memcpy(packet.data, data, data_len);
     packet.length = 0x07 + data_len;
 
     mqtt_sn_log_debug("Sending PUBLISH packet...");
