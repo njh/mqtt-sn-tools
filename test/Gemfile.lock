@@ -1,22 +1,43 @@
 GEM
   remote: https://rubygems.org/
   specs:
-    minitest (5.14.3)
-    mqtt (0.5.0)
-    rake (13.0.3)
+    drb (2.2.3)
+    logger (1.7.0)
+    minitest (6.1.0)
+      drb (~> 2.0)
+      prism (>= 1.5, < 3)
+    mqtt (0.7.0)
+      logger
+    prism (2.1.0)
+    prism (2.1.0-aarch64-linux-gnu)
+    prism (2.1.0-aarch64-linux-musl)
+    prism (2.1.0-arm-linux-gnu)
+    prism (2.1.0-arm-linux-musl)
+    prism (2.1.0-arm64-darwin)
+    prism (2.1.0-x86_64-darwin)
+    prism (2.1.0-x86_64-linux-gnu)
+    prism (2.1.0-x86_64-linux-musl)
+    rake (13.4.2)
 
 PLATFORMS
+  aarch64-linux-gnu
+  aarch64-linux-musl
+  arm-linux-gnu
+  arm-linux-musl
+  arm64-darwin
   ruby
-  x86_64-darwin-18
+  x86_64-darwin
+  x86_64-linux-gnu
+  x86_64-linux-musl
 
 DEPENDENCIES
-  bundler (>= 1.5.0)
-  minitest (>= 5.0.0)
-  mqtt (>= 0.4.0)
-  rake (>= 0.10.0)
+  bundler (>= 2.6)
+  minitest (~> 6.1)
+  mqtt (~> 0.7)
+  rake (~> 13.4)
 
 RUBY VERSION
-   ruby 2.5.5p157
+   ruby 3.4.11p137
 
 BUNDLED WITH
-   2.2.0
+   2.6.9
