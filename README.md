@@ -1,7 +1,7 @@
 MQTT-SN Tools
 =============
 
-[![Build Status](https://travis-ci.org/njh/mqtt-sn-tools.svg?branch=master)](https://travis-ci.org/njh/mqtt-sn-tools)
+[![CI](https://github.com/njh/mqtt-sn-tools/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/njh/mqtt-sn-tools/actions/workflows/ci.yml)
 
 Command line tools written in C for the MQTT-SN (MQTT for Sensor Networks) protocol.
 

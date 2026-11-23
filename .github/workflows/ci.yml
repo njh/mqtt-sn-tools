@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          working-directory: test
+          ruby-version: .ruby-version
+          bundler-cache: true
+
+      - name: Build
+        run: make
+
+      - name: Test
+        run: make test
+
+  dist:
+    name: Distribution tarball
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build tarball
+        run: make dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: '*.tar.gz'
