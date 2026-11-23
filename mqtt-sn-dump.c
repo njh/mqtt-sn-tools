@@ -154,6 +154,11 @@ int main(int argc, char* argv[])
             break;
         } else if (ret > 0) {
             char* packet = mqtt_sn_receive_packet(sock);
+            if (packet == NULL) {
+                // Invalid packet or nothing received
+                continue;
+            }
+
             if (dump_all) {
                 mqtt_sn_dump_packet(packet);
             } else if (packet[1] == MQTT_SN_TYPE_PUBLISH) {
