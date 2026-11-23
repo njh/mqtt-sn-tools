@@ -1063,13 +1063,13 @@ frwdencap_packet_t* mqtt_sn_create_frwdencap_packet(const void *data, size_t *le
     *len = packet->length + ((uint8_t*)data)[0];
 
     if (debug > 2) {
-        char wlnd[65];
+        char wlnd[(MQTT_SN_MAX_WIRELESS_NODE_ID_LENGTH * 2) + 1];
         char* buf_ptr = wlnd;
         int i;
+        wlnd[0] = '\0';
         for (i = 0; i < wireless_node_id_len; i++) {
-            buf_ptr += sprintf(buf_ptr, "%02X", packet->wireless_node_id[i]);
+            buf_ptr += snprintf(buf_ptr, 3, "%02X", packet->wireless_node_id[i]);
         }
-        *(++buf_ptr) = '\0';
 
         mqtt_sn_log_debug("Node id: 0x%s, N. id len: %d, Wrapped packet len: %d, Total len: %lu",
                           wlnd, wireless_node_id_len, ((uint8_t*)data)[0], (long unsigned int)*len);
